@@ -5,52 +5,59 @@ import Button from "./Button";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    // lock body scroll when menu open (simple)
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-transparent">
-      <nav className="max-w-[var(--max-content-width)] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-        <div className="flex items-center gap-3">
-          <Link to="/" className="flex items-center gap-2" aria-label="Home">
-            <div className="h-8 w-8 bg-gray-700 rounded"></div>
-            <span className="text-white font-bold tracking-wide hidden sm:inline">
-              Figma Land
-            </span>
+      <nav className="relative max-w-[var(--max-content-width)] mx-auto flex items-center h-20 px-8">
+        <div className="flex items-center h-full">
+          <Link to="/" aria-label="Home">
+            <img
+              src="/src/assets/logo.svg"
+              alt="Logo"
+              className="h-8 w-auto object-contain"
+            />
           </Link>
         </div>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-6">
-          <Link to="/" className="text-sm text-gray-300 hover:text-white">
+        <div className="hidden md:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[393px] h-[44px] items-center justify-center gap-[32px]">
+          <Link
+            to="/"
+            className="text-base font-medium text-white hover:text-accent"
+          >
             Home
           </Link>
           <Link
             to="/features"
-            className="text-sm text-gray-300 hover:text-white"
+            className="text-base font-medium text-white hover:text-accent"
           >
-            Features
+            Product
+          </Link>
+          <Link
+            to="/about"
+            className="text-base font-medium text-white hover:text-accent"
+          >
+            About
           </Link>
           <Link
             to="/gallery"
-            className="text-sm text-gray-300 hover:text-white"
+            className="text-base font-medium text-white hover:text-accent"
           >
-            Gallery
+            Contact
           </Link>
-          <Link to="/about" className="text-sm text-gray-300 hover:text-white">
-            About
-          </Link>
-          <Button variant="ghost" className="ml-2">
+        </div>
+
+        <div className="ml-auto flex items-center h-full">
+          <Button
+            variant="ghost"
+            className="border border-white text-white px-8 py-2 font-medium rounded hover:bg-white/10"
+          >
             Login
-          </Button>
-          <Button variant="primary" className="ml-2">
-            Try for Free
           </Button>
         </div>
 
-        {/* Mobile hamburger */}
-        <div className="md:hidden flex items-center">
+        <div className="md:hidden ml-auto flex items-center">
           <button
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -83,7 +90,6 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile slide-down menu */}
       <div
         className={`md:hidden transition-all duration-300 ${
           open ? "max-h-screen" : "max-h-0 overflow-hidden"
@@ -105,14 +111,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="py-2 px-2 rounded text-gray-200 hover:bg-white/5"
             >
-              Features
-            </Link>
-            <Link
-              to="/gallery"
-              onClick={() => setOpen(false)}
-              className="py-2 px-2 rounded text-gray-200 hover:bg-white/5"
-            >
-              Gallery
+              Product
             </Link>
             <Link
               to="/about"
@@ -121,12 +120,19 @@ export default function Navbar() {
             >
               About
             </Link>
+            <Link
+              to="/gallery"
+              onClick={() => setOpen(false)}
+              className="py-2 px-2 rounded text-gray-200 hover:bg-white/5"
+            >
+              Contact
+            </Link>
             <div className="pt-2 flex gap-3">
-              <Button variant="ghost" className="w-full">
+              <Button
+                variant="ghost"
+                className="w-full border border-white text-white"
+              >
                 Login
-              </Button>
-              <Button variant="primary" className="w-full">
-                Try
               </Button>
             </div>
           </div>

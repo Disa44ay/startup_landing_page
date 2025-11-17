@@ -2,7 +2,7 @@ import React from "react";
 
 export default function Footer() {
   return (
-    <footer className="mt-12 bg-surface/80 border-t border-gray-800">
+    <footer className="mt-12 bg-[#181818] border-t border-gray-800">
       <div className="max-w-[var(--max-content-width)] mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-3">
