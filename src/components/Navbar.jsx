@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Button from "./Button";
+import logo from "../assets/logo.png";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -13,11 +14,7 @@ export default function Navbar() {
       <nav className="relative max-w-[var(--max-content-width)] mx-auto flex items-center h-20 px-8">
         <div className="flex items-center h-full">
           <Link to="/" aria-label="Home">
-            <img
-              src="/src/assets/logo.svg"
-              alt="Logo"
-              className="h-8 w-auto object-contain"
-            />
+            <img src={logo} alt="Logo" className="h-8 w-auto object-contain" />
           </Link>
         </div>
 

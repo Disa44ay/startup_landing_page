@@ -2,19 +2,22 @@ import React from "react";
 
 export default function TestimonialCard({ quote, author, role, avatar }) {
   return (
-    <figure className="bg-surface/50 border border-gray-800 p-4 rounded-lg">
-      <blockquote className="text-gray-200 text-sm">“{quote}”</blockquote>
-      <figcaption className="mt-3 flex items-center gap-3">
+    <article className="relative bg-transparent border border-gray-700 rounded-xl p-6 md:p-8 shadow-sm">
+      {/* top: avatar + name */}
+      <div className="flex items-start gap-4">
         <img
-          src={avatar ?? "https://via.placeholder.com/48"}
+          src={avatar}
           alt={`${author} avatar`}
-          className="h-10 w-10 rounded-full object-cover"
+          className="h-12 w-12 rounded-full object-cover flex-shrink-0"
         />
         <div>
-          <div className="text-sm font-semibold">{author}</div>
-          <div className="text-xs text-gray-400">{role}</div>
+          <div className="text-sm font-semibold text-white">{author}</div>
+          <div className="text-xs text-gray-400 mt-1">{role}</div>
         </div>
-      </figcaption>
-    </figure>
+      </div>
+
+      {/* quote */}
+      <p className="mt-6 text-gray-200 leading-relaxed text-sm">{quote}</p>
+    </article>
   );
 }

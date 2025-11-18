@@ -3,72 +3,38 @@ import React from "react";
 export default function Features({ items }) {
   const features = items ?? [
     {
-      title: "A single source of truth",
+      title: "A single source\nof truth",
       description:
-        "Centralize your design tokens and components for consistency.",
-      icon: (
-        <svg className="h-6 w-6 text-accent" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M3 12h18"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M6 6v12"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
+        "When you add work to your Slate calendar we automatically calculate useful insights",
     },
     {
-      title: "Intuitive interface",
+      title: "Intuitive\ninterface",
       description: "A focused UI that reduces friction while you work.",
-      icon: (
-        <svg className="h-6 w-6 text-accent" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-          <path
-            d="M12 8v5l3 3"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
     },
     {
-      title: "Real-time collaboration",
+      title: "Or with\nrules",
       description: "Invite teammates and co-edit projects with ease.",
-      icon: (
-        <svg className="h-6 w-6 text-accent" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M3 12h6l3-8 3 16 3-10h6"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
     },
+  ];
+
+  const imagePaths = [
+    "/src/assets/1.png",
+    "/src/assets/2.png",
+    "/src/assets/3.png",
   ];
 
   const primaryFrame = "/src/assets/frame-19.png";
   const fallbackFrame = "/src/assets/frame 19.png";
 
   return (
-    <section aria-labelledby="features-heading" className="py-16">
+    <section aria-labelledby="features-heading" className="py-16 mb-6">
       <div className="max-w-[var(--max-content-width)] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="features-heading" className="text-center text-3xl font-bold">
-          Features
+        <h2 id="features-heading" className="text-center text-3xl">
+          FEATURES
         </h2>
         <p className="text-center text-gray-400 mt-3 max-w-2xl mx-auto">
-          Everything your team needs to build faster and better.
+          Most calendars are designed for teams. Slate is designed for
+          freelancers who want a simple way to plan their schedule.
         </p>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -95,27 +61,51 @@ export default function Features({ items }) {
                 <div className="text-sm text-gray-400">68%</div>
                 <div className="text-xs text-gray-400">Engagement</div>
               </div>
-              <div className="mt-3 h-20 bg-gradient-to-tr from-transparent to-white/5 rounded flex items-end">
+              <div className="mt-3 h-20 rounded flex items-end">
                 <div className="w-full h-2 bg-gradient-to-r from-pink-500 to-purple-500 rounded"></div>
               </div>
               <div className="mt-3 text-xs text-gray-400">Overview</div>
             </div>
           </div>
 
-          <div className="flex flex-col justify-center gap-8">
-            {features.map((f, idx) => (
-              <div key={idx} className="flex items-start gap-4">
-                <div className="flex items-center justify-center h-12 w-12 rounded-xl bg-white/5">
-                  {f.icon}
+          <div className="flex flex-col justify-start gap-6">
+            {features.map((f, idx) => {
+              const imgSrc = imagePaths[idx] ?? imagePaths[0];
+              return (
+                <div
+                  key={idx}
+                  className="w-full bg-[#181818] border border-gray-800 rounded-lg p-6 flex items-start gap-4"
+                >
+                  <div className="h-10 w-10 rounded-lg overflow-hidden flex-shrink-0 bg-white/5 flex items-center justify-center">
+                    <img
+                      src={imgSrc}
+                      alt={f.title}
+                      className="h-full w-full object-cover filter saturate-150 contrast-110 brightness-105"
+                      loading="lazy"
+                      decoding="async"
+                      data-fallback-tried="false"
+                      onError={(e) => {
+                        if (e.currentTarget.dataset.fallbackTried === "false") {
+                          e.currentTarget.dataset.fallbackTried = "true";
+                          e.currentTarget.src = `/src/assets/${idx + 1}.png`;
+                          return;
+                        }
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </div>
+
+                  <div className="text-left flex-1">
+                    <h3 className="text-white text-lg leading-tight whitespace-pre-line font-normal">
+                      {f.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+                      {f.description}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-white font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-sm text-gray-400 max-w-md">
-                    {f.description}
-                  </p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

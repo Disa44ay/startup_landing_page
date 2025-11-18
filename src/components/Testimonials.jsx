@@ -1,42 +1,62 @@
 import React from "react";
 import TestimonialCard from "./TestimonialCard";
 
-const sample = [
+import t1 from "../assets/testimonial_1.png";
+import t2 from "../assets/testimonial_2.png";
+import t3 from "../assets/testimonial_3.png";
+import t4 from "../assets/testimonial_4.png";
+
+const items = [
   {
-    quote: "This changed the way our team ships designs.",
-    author: "Dana Lee",
-    role: "Product Designer",
+    id: 1,
+    quote:
+      "Slate helps you see how many more days you need to work to reach your financial goal for the month and year. Slate helps you see how many more days you need to work to reach your financial goal for the month and year.",
+    author: "Wade Steward",
+    role: "Designer",
+    avatar: t1,
   },
   {
-    quote: "Faster prototyping and fewer mistakes.",
-    author: "Ali Khan",
-    role: "Engineering Lead",
+    id: 2,
+    quote:
+      "Slate helps you see how many more days you need to work to reach your financial goal for the month and year. Slate helps you see how many more days you need to work to reach your financial goal for the month and year.",
+    author: "Philip Watson",
+    role: "Designer",
+    avatar: t2,
   },
   {
-    quote: "We love the focus on collaboration and tokens.",
-    author: "Sara Park",
-    role: "Design Ops",
+    id: 3,
+    quote:
+      "Slate helps you see how many more days you need to work to reach your financial goal for the month and year. Slate helps you see how many more days you need to work to reach your financial goal for the month and year.",
+    author: "Arthur Wilson",
+    role: "Designer",
+    avatar: t3,
   },
-  { quote: "Beautiful, fast and intuitive.", author: "John Doe", role: "CEO" },
+  {
+    id: 4,
+    quote:
+      "Slate helps you see how many more days you need to work to reach your financial goal for the month and year. Slate helps you see how many more days you need to work to reach your financial goal for the month and year.",
+    author: "Regina Black",
+    role: "Designer",
+    avatar: t4,
+  },
 ];
 
-export default function Testimonials({ items = sample }) {
+export default function Testimonials({ items: propsItems }) {
+  const list = propsItems ?? items;
+
   return (
-    <section aria-labelledby="testimonials-heading" className="py-12">
+    <section aria-labelledby="testimonials-heading" className="py-16">
       <div className="max-w-[var(--max-content-width)] mx-auto px-4 sm:px-6 lg:px-8">
         <h2
           id="testimonials-heading"
-          className="text-center text-2xl font-bold"
+          className="text-center text-3xl text-white"
         >
           Testimonials
         </h2>
-        <p className="text-center text-gray-400 mt-2">
-          What people say about our product.
-        </p>
 
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {items.map((t, i) => (
-            <TestimonialCard key={i} {...t} />
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+          {list.map((t) => (
+            <TestimonialCard key={t.id} {...t} />
           ))}
         </div>
       </div>

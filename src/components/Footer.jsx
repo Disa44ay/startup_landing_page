@@ -1,45 +1,88 @@
 import React from "react";
+import { FaTwitter, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="mt-12 bg-[#181818] border-t border-gray-800">
-      <div className="max-w-[var(--max-content-width)] mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="h-8 w-8 bg-gray-700 rounded"></div>
-            <div>
-              <div className="font-semibold">Figma Land</div>
-              <div className="text-sm text-gray-400">
-                Design system & components
+    <footer className="bg-[#181818] text-white py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* TOP SECTION */}
+        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-10">
+          {/* Column 1 */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Fingertipe</h3>
+            <ul className="space-y-2 text-gray-300">
+              <li>Home</li>
+              <li>Examples</li>
+              <li>Pricing</li>
+              <li>Updates</li>
+            </ul>
+          </div>
+
+          {/* Column 2 */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Resources</h3>
+            <ul className="space-y-2 text-gray-300">
+              <li>Home</li>
+              <li>Examples</li>
+              <li>Pricing</li>
+              <li>Updates</li>
+            </ul>
+          </div>
+
+          {/* Column 3 */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">About</h3>
+            <ul className="space-y-2 text-gray-300">
+              <li>Home</li>
+              <li>Examples</li>
+              <li>Pricing</li>
+              <li>Updates</li>
+            </ul>
+          </div>
+
+          {/* RIGHT SIDE */}
+          <div className="lg:col-span-2">
+            <div className="space-y-6">
+              {/* ADDRESS */}
+              <div className="flex items-center gap-3">
+                <svg
+                  width="26"
+                  height="26"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="2"
+                >
+                  <path d="M12 2C7.6 2 4 5.6 4 10c0 5.2 8 14 8 14s8-8.8 8-14c0-4.4-3.6-8-8-8z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span className="text-gray-300">
+                  7480 Mockingbird Hill undefined
+                </span>
+              </div>
+
+              {/* PHONE */}
+              <div className="flex items-center gap-3">
+                <svg
+                  width="26"
+                  height="26"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="2"
+                >
+                  <path d="M6.6 2h10.8c1.4 0 2.6 1.2 2.6 2.6v14.8c0 1.4-1.2 2.6-2.6 2.6H6.6c-1.4 0-2.6-1.2-2.6-2.6V4.6C4 3.2 5.2 2 6.6 2z"></path>
+                  <circle cx="12" cy="18" r="1"></circle>
+                </svg>
+                <span className="text-gray-300">(239) 555-0108</span>
+              </div>
+
+              {/* SOCIAL ICONS */}
+              <div className="flex items-center gap-5 mt-4">
+                <FaTwitter size={22} className="text-white cursor-pointer" />
+                <FaFacebookF size={22} className="text-white cursor-pointer" />
+                <FaLinkedinIn size={22} className="text-white cursor-pointer" />
               </div>
             </div>
           </div>
-
-          <div className="flex gap-6">
-            <div>
-              <h4 className="text-sm font-semibold">Product</h4>
-              <ul className="mt-2 text-sm text-gray-400">
-                <li>Features</li>
-                <li>Pricing</li>
-                <li>Docs</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-sm font-semibold">Company</h4>
-              <ul className="mt-2 text-sm text-gray-400">
-                <li>About</li>
-                <li>Careers</li>
-                <li>Contact</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8 border-t border-gray-800 pt-6 text-sm text-gray-500 flex flex-col md:flex-row items-center justify-between">
-          <div>
-            © {new Date().getFullYear()} Figma Land. All rights reserved.
-          </div>
-          <div className="mt-3 md:mt-0">Made with ♥ for fast teams.</div>
         </div>
       </div>
     </footer>
