@@ -15,7 +15,7 @@ export default function Contents() {
       title: "Work",
       description,
       ctaText: "Sign Up",
-      imageSrc: "/src/assets/content_card_1.png",
+      imageSrc: "./src/assets/content_card_1.png",
       paddingClass: "p-10", // increased padding -> smaller image area
       imageFitClass: "object-contain", // image area smaller
       buttonClass: "px-8 py-3", // larger button to consume vertical space
@@ -24,7 +24,7 @@ export default function Contents() {
       title: "Design with real data",
       description,
       ctaText: "Try For Free",
-      imageSrc: "/src/assets/content_card_2.png",
+      imageSrc: "./src/assets/content_card_2.png",
       paddingClass: "p-6", // card 2 has slightly less padding to fit a bigger image
       imageFitClass: "object-cover", // image appears larger within the same card size
       buttonClass: "px-5 py-2", // slightly smaller padding for card 2
