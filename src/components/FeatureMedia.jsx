@@ -1,5 +1,5 @@
 import React from "react";
-import media from "../assets/media-content.png";
+import media from "/assets/media-content.png";
 
 export default function FeatureMedia({
   title = "OpenType feature\nand Variable fonts",

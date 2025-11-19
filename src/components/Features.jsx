@@ -17,14 +17,10 @@ export default function Features({ items }) {
     },
   ];
 
-  const imagePaths = [
-    "/src/assets/1.png",
-    "/src/assets/2.png",
-    "/src/assets/3.png",
-  ];
+  const imagePaths = ["/assets/1.png", "/assets/2.png", "/assets/3.png"];
 
-  const primaryFrame = "/src/assets/frame-19.png";
-  const fallbackFrame = "/src/assets/frame 19.png";
+  const primaryFrame = "/assets/Frame 19.png";
+  const fallbackFrame = "/assets/Frame 19.png";
 
   return (
     <section aria-labelledby="features-heading" className="py-16 mb-6">
@@ -87,7 +83,7 @@ export default function Features({ items }) {
                       onError={(e) => {
                         if (e.currentTarget.dataset.fallbackTried === "false") {
                           e.currentTarget.dataset.fallbackTried = "true";
-                          e.currentTarget.src = `/src/assets/${idx + 1}.png`;
+                          e.currentTarget.src = `/assets/${idx + 1}.png`;
                           return;
                         }
                         e.currentTarget.style.display = "none";

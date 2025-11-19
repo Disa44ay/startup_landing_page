@@ -1,12 +1,12 @@
 import React from "react";
 
 const logos = [
-  "/src/assets/logos_apple-app-store.png",
-  "/src/assets/logos_apiary.png",
-  "/src/assets/logos_android-icon.png",
-  "/src/assets/logos_basecamp.png",
-  "/src/assets/logos_airbnb.png",
-  "/src/assets/logos_ibm.png",
+  "/assets/logos_apple-app-store.png",
+  "/assets/logos_apiary.png",
+  "/assets/logos_android-icon.png",
+  "/assets/logos_basecamp.png",
+  "/assets/logos_airbnb.png",
+  "/assets/logos_ibm.png",
 ];
 
 export default function Partners() {

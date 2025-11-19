@@ -1,10 +1,10 @@
 import React from "react";
 import TestimonialCard from "./TestimonialCard";
 
-import t1 from "../assets/testimonial_1.png";
-import t2 from "../assets/testimonial_2.png";
-import t3 from "../assets/testimonial_3.png";
-import t4 from "../assets/testimonial_4.png";
+import t1 from "/assets/testimonial_1.png";
+import t2 from "/assets/testimonial_2.png";
+import t3 from "/assets/testimonial_3.png";
+import t4 from "/assets/testimonial_4.png";
 
 const items = [
   {

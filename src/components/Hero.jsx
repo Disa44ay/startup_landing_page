@@ -1,6 +1,6 @@
 import React from "react";
 import Button from "./Button";
-import screens from "../assets/screens.png";
+import screens from "/assets/screens.png";
 
 export default function Hero() {
   return (

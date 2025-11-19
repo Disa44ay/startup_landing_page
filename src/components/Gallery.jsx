@@ -1,18 +1,18 @@
 import React from "react";
 
-import g1 from "../assets/Gallery_1.png";
-import g2 from "../assets/Gallery_2.png";
-import g3 from "../assets/Gallery_3.png";
-import g4 from "../assets/Gallery_4.png";
+import g1 from "/assets/Gallery_1.png";
+import g2 from "/assets/Gallery_2.png";
+import g3 from "/assets/Gallery_3.png";
+import g4 from "/assets/Gallery_4.png";
 
-import r1 from "../assets/Gallery_2nd_row_1.png";
-import r2 from "../assets/Gallery_2nd_row_2.png";
-import r3 from "../assets/Gallery_2nd_row_3.png";
+import r1 from "/assets/Gallery_2nd_row_1.png";
+import r2 from "/assets/Gallery_2nd_row_2.png";
+import r3 from "/assets/Gallery_2nd_row_3.png";
 
-import m1 from "../assets/gallery_mobile_1.png";
-import m2 from "../assets/gallery_mobile_2.png";
-import m3 from "../assets/gallery_mobile_3.png";
-import m4 from "../assets/gallery_mobile_4.png";
+import m1 from "/assets/gallery_mobile_1.png";
+import m2 from "/assets/gallery_mobile_2.png";
+import m3 from "/assets/gallery_mobile_3.png";
+import m4 from "/assets/gallery_mobile_4.png";
 
 const desktopImagesTop = [g1, g2, g3, g4];
 const desktopImagesBottom = [r1, r2, r3];
